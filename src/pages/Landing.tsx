@@ -26,7 +26,7 @@ export default function Landing() {
     { icon: Shirt, key: "merchExample", value: null, points: 1500, tone: "merch" },
   ] as const;
   return <div className="marketing-site min-h-screen bg-background">
-    <Seo title={`TeamFokus · ${t("hero1")} ${t("hero2")}`} description={t("heroBody")} path="/" />
+    <Seo title={`TeamFokus · ${t("hero1")} ${t("hero2")}`} description={t("heroBody")} path="/fuer-mitarbeitende" />
     <LandingHeader onDemo={() => navigate("/demo/employee")} />
     <main>
       <section className="relative overflow-hidden border-b border-border/40">

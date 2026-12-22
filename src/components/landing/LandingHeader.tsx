@@ -18,13 +18,13 @@ export default function LandingHeader({ onDemo }: { onDemo: () => void; onBookCa
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
-  const items = [{ href: "/#rewards", text: t("rewards") }, { href: "/datenschutz", text: t("privacy") }, { href: "/fuer-arbeitgeber", text: t("companies") }];
+  const items = [{ href: "/fuer-mitarbeitende#rewards", text: t("rewards") }, { href: "/datenschutz", text: t("privacy") }, { href: "/", text: t("companies") }];
   const links = (mobile = false) => items.map((item) => item.href.includes("#")
     ? <a key={item.href} href={item.href} className="nav-link" onClick={() => mobile && setOpen(false)}>{item.text}</a>
     : <Link key={item.href} to={item.href} className="nav-link" aria-current={pathname === item.href ? "page" : undefined} onClick={() => mobile && setOpen(false)}>{item.text}</Link>);
   return <header className="floating-header" data-scrolled={scrolled}>
     <div className="nav-glass">
-      <Link to="/" aria-label="TeamFokus" className="shrink-0"><Logo withWordmark /></Link>
+      <Link to={pathname === "/fuer-mitarbeitende" ? "/fuer-mitarbeitende" : "/"} aria-label="TeamFokus" className="shrink-0"><Logo withWordmark /></Link>
       <nav className="hidden lg:flex items-center gap-1 text-sm text-muted-foreground" aria-label={t("menu")}>{links()}</nav>
       <div className="flex items-center gap-1 sm:gap-2">
         <LanguageSwitcher compact /><Button size="sm" className="hidden sm:inline-flex rounded-full px-4" onClick={onDemo}>{t("demo")}</Button>

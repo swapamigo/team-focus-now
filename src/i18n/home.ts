@@ -1,0 +1,190 @@
+import { useI18n } from "@/i18n";
+
+// Copy for the company / HR homepage. Order: German, English, Spanish.
+const copy = {
+  posterBar: ["Plakat bei der Arbeit gesehen? Hier geht's zu deinen Prämien", "Saw a poster at work? Here's where your rewards are", "¿Has visto un cartel en el trabajo? Aquí están tus premios"],
+  navHow: ["So funktioniert's", "How it works", "Cómo funciona"],
+  navEffect: ["Wirkung", "Benefits", "Beneficios"],
+  navPrivacy: ["Datenschutz", "Privacy", "Privacidad"],
+  navEmployees: ["Für Mitarbeitende", "For employees", "Para empleados"],
+  navCta: ["Pilot anfragen", "Request a pilot", "Solicitar piloto"],
+  menu: ["Menü", "Menu", "Menú"],
+
+  seoTitle: ["TeamFokus · Gesundheits-Benefit gegen digitalen Stress", "TeamFokus · The wellbeing benefit against digital stress", "TeamFokus · El beneficio de salud contra el estrés digital"],
+  seoDescription: [
+    "TeamFokus belohnt Mitarbeitende, wenn sie während der Arbeit seltener zum Handy greifen. Weniger Stress, mehr Konzentration, mehr Miteinander. Jetzt 3 Monate kostenlos testen.",
+    "TeamFokus rewards employees for picking up their phones less at work. Less stress, better focus, stronger teams. Try it free for 3 months.",
+    "TeamFokus premia a los empleados por usar menos el móvil en el trabajo. Menos estrés, más concentración, más equipo. Pruébalo gratis 3 meses.",
+  ],
+
+  heroTitle: ["Weniger Griffe zum Handy. Weniger Stress im Team.", "Fewer phone pickups. Less stress at work.", "Menos veces al móvil. Menos estrés en el equipo."],
+  heroBody: ["Ein Gesundheits-Benefit wie die Firmenfitness, nur für den Kopf: Wer bei der Arbeit seltener zum Handy greift, bekommt Prämien. Freiwillig, anonym, ohne Verbot.", "A wellbeing benefit like a gym membership, but for the mind: employees who pick up their phone less at work earn rewards. Voluntary, anonymous, no bans.", "Un beneficio de salud como el gimnasio de empresa, pero para la mente: quien usa menos el móvil en el trabajo gana premios. Voluntario, anónimo y sin prohibiciones."],
+  heroCta: ["Kostenloses Pilotprojekt anfragen", "Request a free pilot", "Solicitar piloto gratuito"],
+  heroDemo: ["Demo ansehen", "See the demo", "Ver la demo"],
+  heroFact1: ["3 Monate kostenlos", "3 months free", "3 meses gratis"],
+  heroFact2: ["ab 3 Teilnehmenden", "from 3 participants", "desde 3 participantes"],
+  heroFact3: ["keine Einzelwerte für Arbeitgeber", "no individual data for employers", "sin datos individuales para la empresa"],
+  heroImageAlt: ["Kolleginnen und Kollegen lachen gemeinsam in der Pause, die Handys liegen nicht auf dem Tisch", "Colleagues laughing together on a break, no phones on the table", "Compañeros riendo juntos en el descanso, sin móviles en la mesa"],
+
+  stripTitle: ["Jeder Strich ist ein Griff zum Handy.", "Every line is a phone pickup.", "Cada línea es una vez que se coge el móvil."],
+  stripBody: ["Jeder kurze Blick zerlegt den Tag in Bruchstücke. TeamFokus zählt diese Entsperrungen, Montag bis Freitag von 9 bis 17 Uhr, und belohnt jede, die ausbleibt.", "Every quick glance breaks the day into fragments. TeamFokus counts these unlocks, Monday to Friday from 9 to 5, and rewards every one that doesn't happen.", "Cada vistazo parte el día en fragmentos. TeamFokus cuenta estos desbloqueos, de lunes a viernes de 9 a 17 h, y premia cada uno que no ocurre."],
+  stripUsual: ["Gewohnter Arbeitstag", "Usual workday", "Jornada habitual"],
+  stripFocus: ["Arbeitstag mit TeamFokus", "Workday with TeamFokus", "Jornada con TeamFokus"],
+  stripCount: ["Entsperrungen", "unlocks", "desbloqueos"],
+  stripLongest: ["längste ruhige Phase", "longest calm stretch", "periodo tranquilo más largo"],
+  stripMinutes: ["Min.", "min", "min"],
+  stripNote: ["Beispieltag zur Veranschaulichung, keine Messwerte.", "Illustrative example day, not measured data.", "Día de ejemplo ilustrativo, no son datos medidos."],
+  stripAria: ["Zeitleiste eines Arbeitstags von 9 bis 17 Uhr mit {count} Entsperrungen", "Timeline of a workday from 9 to 5 with {count} unlocks", "Línea de tiempo de una jornada de 9 a 17 h con {count} desbloqueos"],
+
+  problemTitle: ["Psychische Belastung ist der neue Hauptgrund für Fehltage.", "Mental strain is now the leading cause of sick days.", "La carga psicológica es ya la primera causa de bajas."],
+  problemBody: ["Laut DAK waren psychische Erkrankungen im ersten Halbjahr 2026 erstmals die häufigste Ursache für Fehltage. Das Handy liegt dabei den ganzen Tag in Reichweite, und die ständige Erreichbarkeit bleibt meist unbehandelt.", "According to German health insurer DAK, mental illness caused more sick days than anything else in the first half of 2026. Meanwhile the phone sits within reach all day, and constant availability usually goes untreated.", "Según la aseguradora alemana DAK, las enfermedades psíquicas fueron en el primer semestre de 2026 la principal causa de días de baja. Mientras tanto, el móvil está al alcance todo el día y la disponibilidad constante casi nunca se trata."],
+  problemStat1: ["184", "184", "184"],
+  problemStat1Label: ["Fehltage je 100 Versicherte durch psychische Erkrankungen, erstes Halbjahr 2026 (DAK)", "sick days per 100 insured due to mental illness, first half of 2026 (DAK)", "días de baja por cada 100 asegurados por enfermedad psíquica, primer semestre de 2026 (DAK)"],
+  problemStat2: ["+27", "+27", "+27"],
+  problemStat2Label: ["Prozentpunkte häufiger Müdigkeit und Erschöpfung im Viertel mit dem meisten digitalen Stress, verglichen mit dem Viertel mit dem wenigsten (Gimpel et al., n = 2.640)", "percentage points more fatigue and exhaustion in the quarter of workers with the most digital stress than in the quarter with the least (Gimpel et al., n = 2,640)", "puntos porcentuales más de cansancio y agotamiento en el cuarto con más estrés digital frente al cuarto con menos (Gimpel et al., n = 2.640)"],
+
+  effectTitle: ["Was sich verändert, wenn das Handy öfter liegen bleibt", "What changes when the phone stays down more often", "Qué cambia cuando el móvil se queda más tiempo en la mesa"],
+  effectIntro: ["Studien zu weniger Smartphone-Nutzung allgemein, nicht zu TeamFokus selbst. Für Details einfach aufklappen.", "Studies on using smartphones less in general, not on TeamFokus itself. Open any item for details.", "Estudios sobre usar menos el móvil en general, no sobre TeamFokus. Abre cada punto para ver los detalles."],
+  effectSource: ["Quelle", "Source", "Fuente"],
+  e1Title: ["Weniger Stress im Alltag", "Less everyday stress", "Menos estrés diario"],
+  e1Body: [
+    "Wer Nachrichten gebündelt statt ständig prüft, ist entspannter. In einem Experiment der University of British Columbia sank der tägliche Stress messbar, sobald die Teilnehmenden ihr Postfach nur noch dreimal am Tag öffneten. Weniger Stress ging dort mit mehr Wohlbefinden einher.",
+    "Checking messages in batches instead of constantly makes people calmer. In a University of British Columbia experiment, daily stress dropped measurably once participants opened their inbox only three times a day. Lower stress went along with higher wellbeing.",
+    "Revisar los mensajes en bloques en lugar de constantemente tranquiliza. En un experimento de la University of British Columbia, el estrés diario bajó de forma medible cuando los participantes abrían el correo solo tres veces al día. Menos estrés fue de la mano de más bienestar.",
+  ],
+  e2Title: ["Mehr Zufriedenheit im Job", "More job satisfaction", "Más satisfacción laboral"],
+  e2Body: [
+    "278 Berufstätige verbrachten eine Woche lang täglich eine Stunde weniger privat am Smartphone. Danach berichteten sie mehr Arbeitszufriedenheit und Motivation, eine bessere Work-Life-Balance und weniger Überlastung, gemessen von der Ruhr-Universität Bochum.",
+    "278 working adults spent one hour less a day on their personal smartphone for a week. Afterwards they reported more job satisfaction and motivation, a better work-life balance and less overload, according to Ruhr University Bochum.",
+    "278 personas trabajadoras pasaron durante una semana una hora menos al día con el móvil personal. Después indicaron más satisfacción y motivación laboral, mejor equilibrio entre vida y trabajo y menos sobrecarga, según la Universidad del Ruhr en Bochum.",
+  ],
+  e3Title: ["Bessere psychische Gesundheit und Konzentration", "Better mental health and focus", "Mejor salud mental y concentración"],
+  e3Body: [
+    "In einer randomisierten Studie mit 467 Teilnehmenden blockierte eine App zwei Wochen lang das mobile Internet. 91 Prozent verbesserten sich danach in mindestens einem Bereich: Wohlbefinden, psychische Gesundheit oder anhaltende Aufmerksamkeit.",
+    "In a randomised trial with 467 participants, an app blocked mobile internet for two weeks. Afterwards 91 percent had improved in at least one area: wellbeing, mental health or sustained attention.",
+    "En un ensayo aleatorizado con 467 participantes, una app bloqueó el internet móvil durante dos semanas. Después, el 91 % había mejorado en al menos un aspecto: bienestar, salud mental o atención sostenida.",
+  ],
+  e4Title: ["Mehr Vertrauen und Zusammenhalt", "More trust and team spirit", "Más confianza y unión"],
+  e4Body: [
+    "Schon ein sichtbares Handy auf dem Tisch macht Gespräche weniger nah. Schauen Vorgesetzte im Gespräch aufs Handy, sinken Vertrauen und Engagement. Und wo Kolleginnen und Kollegen in der Pause aufs Display schauen, erleben Beschäftigte weniger Unterstützung und Gemeinschaft.",
+    "Even a visible phone on the table makes conversations feel less close. When managers check their phone during a conversation, trust and engagement drop. And where colleagues stare at screens during breaks, people feel less support and community.",
+    "Basta un móvil visible en la mesa para que una conversación se sienta menos cercana. Cuando los responsables miran el móvil durante una conversación, bajan la confianza y el compromiso. Y donde los compañeros miran la pantalla en el descanso, se percibe menos apoyo y comunidad.",
+  ],
+  e5Title: ["Mehr Leben nach Feierabend", "More life after work", "Más vida después del trabajo"],
+  e5Body: [
+    "Wer seine Social-Media-Zeit auf etwa 30 Minuten am Tag begrenzte, fühlte sich nach drei Wochen weniger einsam und weniger niedergeschlagen. Und ein Abendessen mit Freunden oder Familie macht mehr Freude, wenn die Handys weg sind. Gewohnheiten aus dem Arbeitstag nehmen Mitarbeitende mit nach Hause.",
+    "People who limited social media to about 30 minutes a day felt less lonely and less depressed after three weeks. And dinner with friends or family is more enjoyable when phones are put away. Habits built at work come home with your people.",
+    "Quien limitó las redes sociales a unos 30 minutos al día se sintió menos solo y menos decaído tras tres semanas. Y una cena con amigos o familia se disfruta más sin móviles. Los hábitos del trabajo se los lleva tu equipo a casa.",
+  ],
+  imgFocusAlt: ["Mitarbeiterin arbeitet konzentriert, das Handy liegt umgedreht neben ihr", "Employee working with focus, her phone lies face down beside her", "Empleada trabajando concentrada, con el móvil boca abajo a su lado"],
+
+  budgetTitle: ["Firmenfitness bezahlt Bewegung. TeamFokus bezahlt Ruhe.", "Gym memberships pay for movement. TeamFokus pays for calm.", "El gimnasio de empresa paga el movimiento. TeamFokus paga la calma."],
+  budgetBody: ["Sie investieren schon in die Gesundheit Ihres Teams. TeamFokus gehört in denselben Topf und wirkt dort, wo das Fitnessstudio nicht hinkommt: mitten im Arbeitstag.", "You already invest in your team's health. TeamFokus belongs in the same budget and works where the gym can't reach: in the middle of the workday.", "Ya inviertes en la salud de tu equipo. TeamFokus entra en el mismo presupuesto y actúa donde el gimnasio no llega: en plena jornada."],
+  budgetColA: ["Firmenfitness", "Gym membership", "Gimnasio de empresa"],
+  budgetColB: ["TeamFokus", "TeamFokus", "TeamFokus"],
+  budgetRow1: ["Wirkt auf", "Works on", "Actúa sobre"],
+  budgetRow1A: ["Körper und Bewegung", "Body and movement", "Cuerpo y movimiento"],
+  budgetRow1B: ["Kopf, Stress und Konzentration", "Mind, stress and focus", "Mente, estrés y concentración"],
+  budgetRow2: ["Findet statt", "Happens", "Ocurre"],
+  budgetRow2A: ["nach der Arbeit, im Studio", "after work, at the gym", "después del trabajo, en el gimnasio"],
+  budgetRow2B: ["während der Arbeit, im Alltag", "during work, every day", "durante el trabajo, cada día"],
+  budgetRow3: ["Belohnt wird", "Rewards", "Premia"],
+  budgetRow3A: ["der Zugang zum Training", "access to training", "el acceso al entrenamiento"],
+  budgetRow3B: ["jede ruhigere Arbeitswoche", "every calmer work week", "cada semana de trabajo más tranquila"],
+  budgetNote: ["Beides ergänzt sich.", "The two complement each other.", "Ambos se complementan."],
+  budgetPoint1Title: ["Sie bestimmen das Prämienbudget", "You set the reward budget", "Tú decides el presupuesto de premios"],
+  budgetPoint1: ["Gutscheine, Massage, Tankgutschein, freie Zeit oder eigene Leistungen. Bis zu 50 € pro Person und Monat lassen sich meist als steuerfreier Sachbezug gestalten, die Details prüft Ihre Steuerberatung.", "Vouchers, massages, fuel cards, time off or your own services. In Germany, up to €50 per person per month can usually be a tax-free benefit in kind; your tax adviser checks the details.", "Vales, masajes, carburante, tiempo libre o servicios propios. En Alemania, hasta 50 € por persona y mes suelen poder ser retribución en especie exenta; tu asesoría lo revisa."],
+  budgetPoint2Title: ["Freiwillig statt verordnet", "Voluntary, not mandated", "Voluntario, no impuesto"],
+  budgetPoint2: ["Niemand muss mitmachen. Verbote erzeugen Widerstand, Prämien machen Lust aufs Ausprobieren.", "Nobody has to join. Bans create resistance, rewards make people want to try.", "Nadie está obligado. Las prohibiciones generan rechazo; los premios, ganas de probar."],
+  budgetPoint3Title: ["Sichtbar im Pilot", "Visible in the pilot", "Visible en el piloto"],
+  budgetPoint3: ["Sie sehen Teilnahme und Gesamttrend. Am Ende werten wir gemeinsam aus.", "You see participation and the overall trend. At the end we review together.", "Ves la participación y la tendencia general. Al final evaluamos juntos."],
+
+  howTitle: ["So läuft es ab", "How it works", "Cómo funciona"],
+  how1Title: ["Pilot starten", "Start the pilot", "Empezar el piloto"],
+  how1: ["Kurzes Kennenlernen, dann richten wir alles ein und legen mit Ihnen die Prämien fest.", "A short call, then we set everything up and agree the rewards with you.", "Una breve llamada; después lo configuramos todo y definimos contigo los premios."],
+  how2Title: ["Freiwillig mitmachen", "Join voluntarily", "Unirse de forma voluntaria"],
+  how2: ["Mitarbeitende melden sich in der App an. Gezählt werden nur Entsperrungen, Mo bis Fr, 9 bis 17 Uhr.", "Employees sign up in the app. Only unlocks are counted, Mon to Fri, 9 to 5.", "Los empleados se registran en la app. Solo se cuentan desbloqueos, de lunes a viernes, de 9 a 17 h."],
+  how3Title: ["Punkte sammeln", "Collect points", "Sumar puntos"],
+  how3: ["Weniger Entsperrungen bringen mehr Punkte, die Ruhigsten der Woche einen Bonus.", "Fewer unlocks earn more points; the calmest of the week get a bonus.", "Menos desbloqueos dan más puntos; los más tranquilos de la semana, un extra."],
+  how4Title: ["Prämien einlösen", "Redeem rewards", "Canjear premios"],
+  how4: ["Punkte werden gegen die Prämien getauscht, die Sie festgelegt haben.", "Points are swapped for the rewards you chose.", "Los puntos se cambian por los premios que elegiste."],
+
+  privacyTitle: ["Gesundheit braucht Vertrauen, nicht Kontrolle.", "Health needs trust, not control.", "La salud necesita confianza, no control."],
+  privacyBody: ["Kein Überwachungswerkzeug. Wer sehen will, wer wie lange am Handy war, ist bei uns falsch.", "Not a monitoring tool. If you want to see who spent how long on their phone, we're the wrong product.", "No es una herramienta de vigilancia. Si quieres ver quién usó el móvil y cuánto, no somos para ti."],
+  privacyNever: ["Was Sie nie sehen", "What you never see", "Lo que nunca verás"],
+  never1: ["Werte oder Ranglisten einzelner Personen", "Values or rankings of individuals", "Valores o clasificaciones individuales"],
+  never2: ["Welche Apps jemand nutzt", "Which apps anyone uses", "Qué apps usa cada persona"],
+  never3: ["Inhalte, Nachrichten oder Bildschirmzeit", "Content, messages or screen time", "Contenidos, mensajes o tiempo de pantalla"],
+  never4: ["Punktestände einzelner Personen", "Anyone's points balance", "El saldo de puntos de cada persona"],
+  privacySee: ["Was Sie sehen", "What you see", "Lo que sí ves"],
+  see1: ["Wie viele Mitarbeitende teilnehmen", "How many employees take part", "Cuántos empleados participan"],
+  see2: ["Den Gesamttrend der Entsperrungen, ab fünf Teilnehmenden", "The overall unlock trend, from five participants", "La tendencia general de desbloqueos, desde cinco participantes"],
+  see3: ["Eingelöste Prämien, pseudonymisiert", "Redeemed rewards, pseudonymised", "Premios canjeados, seudonimizados"],
+  privacyCouncil: ["Informationen für den Betriebsrat", "Information for works councils", "Información para el comité de empresa"],
+  privacyMore: ["Datenschutz im Detail", "Privacy in detail", "Privacidad en detalle"],
+
+  pilotTitle: ["Testen Sie TeamFokus drei Monate kostenlos.", "Try TeamFokus free for three months.", "Prueba TeamFokus gratis durante tres meses."],
+  pilotBody: ["Wir richten alles ein, begleiten die Einführung und werten am Ende gemeinsam aus. Die Software ist im Pilot kostenlos, die Prämien legen Sie selbst fest.", "We set everything up, support the rollout and review the results with you at the end. The software is free during the pilot; you decide the rewards.", "Lo configuramos todo, acompañamos la puesta en marcha y al final evaluamos juntos. El software es gratis durante el piloto; los premios los decides tú."],
+  pilotPoint1: ["3 Monate, ab 3 Teilnehmenden, nach oben offen", "3 months, from 3 participants, no upper limit", "3 meses, desde 3 participantes, sin límite"],
+  pilotPoint2: ["Einrichtung und Einführung übernehmen wir", "We handle setup and rollout", "Nos encargamos de la configuración y la puesta en marcha"],
+  pilotPoint3: ["Gemeinsame Auswertung zum Abschluss", "Joint review at the end", "Evaluación conjunta al final"],
+  pilotDirect: ["Lieber direkt schreiben?", "Prefer to email directly?", "¿Prefieres escribir directamente?"],
+
+  formName: ["Ihr Name", "Your name", "Tu nombre"],
+  formEmail: ["Geschäftliche E-Mail", "Work email", "Correo de trabajo"],
+  formCompany: ["Unternehmen", "Company", "Empresa"],
+  formSize: ["Anzahl Mitarbeitende (optional)", "Number of employees (optional)", "Número de empleados (opcional)"],
+  formMessage: ["Was möchten Sie wissen? (optional)", "What would you like to know? (optional)", "¿Qué quieres saber? (opcional)"],
+  formSubmit: ["Pilot anfragen", "Request a pilot", "Solicitar piloto"],
+  formSending: ["Wird gesendet …", "Sending …", "Enviando …"],
+  formRequired: ["Bitte Name, E-Mail und Unternehmen ausfüllen.", "Please fill in name, email and company.", "Rellena nombre, correo y empresa."],
+  formError: ["Die Anfrage konnte nicht gesendet werden. Schreiben Sie uns gern direkt an joel@teamfokus.app.", "Your request could not be sent. Please email us at joel@teamfokus.app.", "No se pudo enviar la solicitud. Escríbenos a joel@teamfokus.app."],
+  formPrivacy: ["Wir nutzen Ihre Angaben nur, um Ihre Anfrage zu beantworten.", "We only use your details to answer your request.", "Solo usamos tus datos para responder a tu solicitud."],
+  formSentTitle: ["Danke, Ihre Pilotanfrage ist angekommen.", "Thanks, your pilot request has arrived.", "Gracias, hemos recibido tu solicitud."],
+  formSentBody: ["Sie erhalten eine Bestätigung per E-Mail. Wir melden uns in der Regel innerhalb eines Werktags.", "You'll get a confirmation email. We usually reply within one working day.", "Recibirás una confirmación por correo. Solemos responder en un día laborable."],
+  formMessagePrefix: ["Pilotanfrage über teamfokus.app", "Pilot request via teamfokus.app", "Solicitud de piloto desde teamfokus.app"],
+
+  faqTitle: ["Häufige Fragen von HR und Geschäftsführung", "Common questions from HR and management", "Preguntas frecuentes de RR. HH. y dirección"],
+  q1: ["Ist das nicht Überwachung?", "Isn't this monitoring?", "¿No es esto vigilancia?"],
+  a1: ["Nein. Die App zählt nur, wie oft das Handy während der Arbeitszeit entsperrt wird. Keine Inhalte, keine App-Listen, keine Bildschirmzeit. Sie sehen keine Einzelwerte, nur die Teilnahme und ab fünf Personen den Gesamttrend.", "No. The app only counts how often the phone is unlocked during working hours. No content, no app lists, no screen time. You see no individual data, only participation and, from five people, the overall trend.", "No. La app solo cuenta cuántas veces se desbloquea el móvil en horario laboral. Sin contenidos, sin listas de apps, sin tiempo de pantalla. No ves datos individuales, solo la participación y, desde cinco personas, la tendencia general."],
+  q2: ["Müssen Mitarbeitende mitmachen?", "Do employees have to take part?", "¿Los empleados tienen que participar?"],
+  a2: ["Nein. Die Teilnahme ist freiwillig und lässt sich jederzeit beenden. Wer nicht mitmacht, hat keine Nachteile.", "No. Taking part is voluntary and can be stopped at any time. Nobody is disadvantaged for not joining.", "No. Participar es voluntario y se puede dejar en cualquier momento. Quien no participa no tiene ninguna desventaja."],
+  q3: ["Wie hoch sind die Prämien?", "How big are the rewards?", "¿De cuánto son los premios?"],
+  a3: ["Das bestimmen Sie. Bis zu 50 € pro Person und Monat passen zur steuerfreien Sachbezugsgrenze. Eigene Leistungen Ihres Betriebs sind oft günstiger als ihr Nennwert.", "You decide. In Germany, up to €50 per person per month fits the tax-free benefit-in-kind limit. Services from your own business often cost you less than their face value.", "Lo decides tú. En Alemania, hasta 50 € por persona y mes encajan en el límite de retribución en especie exenta. Los servicios de tu propia empresa suelen costarte menos que su valor nominal."],
+  q4: ["Was kostet TeamFokus nach dem Pilot?", "What does TeamFokus cost after the pilot?", "¿Cuánto cuesta TeamFokus después del piloto?"],
+  a4: ["Das besprechen wir gemeinsam, wenn Sie nach dem Pilot weitermachen möchten, abhängig von Teamgröße und Ergebnissen.", "We'll discuss that together if you want to continue after the pilot, based on team size and results.", "Lo hablamos juntos si quieres continuar después del piloto, según el tamaño del equipo y los resultados."],
+  q5: ["Brauchen wir den Betriebsrat?", "Do we need the works council?", "¿Necesitamos al comité de empresa?"],
+  a5: ["Wenn es einen gibt, ja. Eine App, die Nutzungsdaten erfasst, ist nach § 87 Abs. 1 Nr. 6 BetrVG mitbestimmungspflichtig. Wir stellen Unterlagen für das Gespräch bereit.", "If you have one, yes. Under German law (Section 87(1) no. 6 BetrVG), an app that records usage data requires co-determination. We provide documents for that conversation.", "Si lo hay, sí. Según la ley alemana (§ 87.1 n.º 6 BetrVG), una app que registra datos de uso requiere codeterminación. Te damos documentación para esa conversación."],
+  q6: ["Welche Wirkung ist für TeamFokus selbst belegt?", "What effect has been proven for TeamFokus itself?", "¿Qué efecto está probado para TeamFokus?"],
+  a6: ["Noch keine eigene Studie. Die Forschung oben zeigt den Nutzen von weniger Smartphone-Nutzung. Ob und wie stark TeamFokus das in Ihrem Betrieb erreicht, messen wir gemeinsam im Pilot.", "No study of our own yet. The research above shows the value of using smartphones less. Whether and how much TeamFokus achieves this in your company is what we measure together in the pilot.", "Todavía no hay un estudio propio. La investigación de arriba muestra el valor de usar menos el móvil. Si TeamFokus lo logra en tu empresa, y en qué medida, lo medimos juntos en el piloto."],
+
+  e1Short: ["Seltener aufs Handy schauen senkt den täglichen Stress.", "Checking your phone less often lowers daily stress.", "Mirar menos el móvil reduce el estrés diario."],
+  e2Short: ["Eine Stunde weniger am Tag: zufriedener und motivierter im Job.", "One hour less a day: more satisfied and motivated at work.", "Una hora menos al día: más satisfacción y motivación en el trabajo."],
+  e3Short: ["91 % verbessern sich nach zwei Wochen ohne mobiles Internet.", "91% improve after two weeks without mobile internet.", "El 91 % mejora tras dos semanas sin internet móvil."],
+  e4Short: ["Ohne Handy am Tisch: mehr Nähe, Vertrauen und Unterstützung.", "No phone on the table: more closeness, trust and support.", "Sin móvil en la mesa: más cercanía, confianza y apoyo."],
+  e5Short: ["Weniger Scrollen, weniger Einsamkeit, schönere Abende.", "Less scrolling, less loneliness, better evenings.", "Menos scroll, menos soledad, mejores tardes."],
+  imgEveningAlt: ["Familie beim Abendessen im Gespräch, keine Handys auf dem Tisch", "Family talking at dinner, no phones on the table", "Familia conversando en la cena, sin móviles en la mesa"],
+  imgTeamAlt: ["Kolleginnen und Kollegen essen in der Mittagspause draußen zusammen", "Colleagues eating lunch together outside", "Compañeros comiendo juntos al aire libre en el descanso"],
+  demoManager: ["Demo für Arbeitgeber", "Employer demo", "Demo para empresas"],
+  demoEmployee: ["Demo für Mitarbeitende", "Employee demo", "Demo para empleados"],
+  appCaption: ["So sieht die App für Mitarbeitende aus. Probieren Sie den Regler: weniger Entsperrungen, mehr Punkte. Beispielwerte.", "This is the app your employees use. Try the slider: fewer unlocks, more points. Example values.", "Así es la app para tus empleados. Prueba el control: menos desbloqueos, más puntos. Datos de ejemplo."],
+  sourcesTitle: ["Quellen", "Sources", "Fuentes"],
+  employeeBridgeTitle: ["Sie sind Mitarbeiterin oder Mitarbeiter?", "Are you an employee?", "¿Eres empleado?"],
+  employeeBridgeBody: ["Bis zu 50 € Prämie, nur weil du seltener aufs Handy schaust. So funktioniert es für dich.", "Up to €50 in rewards just for checking your phone less. Here's how it works for you.", "Hasta 50 € en premios solo por mirar menos el móvil. Así funciona para ti."],
+  employeeBridgeCta: ["Zur Seite für Mitarbeitende", "Go to the employee page", "Ir a la página para empleados"],
+  footerBusinessCase: ["Business Case rechnen", "Calculate a business case", "Calcular el caso de negocio"],
+} as const;
+
+export type HomeKey = keyof typeof copy;
+const index = { de: 0, en: 1, es: 2 } as const;
+
+export function useHomeText() {
+  const { lang } = useI18n();
+  const i = index[lang] ?? 0;
+  const t = (key: HomeKey, vars?: Record<string, string | number>) => {
+    let value: string = copy[key][i];
+    if (vars) for (const [k, v] of Object.entries(vars)) value = value.replace(`{${k}}`, String(v));
+    return value;
+  };
+  return { t, lang };
+}

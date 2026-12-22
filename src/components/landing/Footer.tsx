@@ -21,7 +21,8 @@ export default function Footer() {
         <p className="mt-3 text-xs text-muted-foreground">© {new Date().getFullYear()} Joel Schöppe</p>
       </div>
       <nav className="footer-links flex flex-wrap items-center gap-x-6 gap-y-3 text-muted-foreground">
-        <Link to="/fuer-arbeitgeber">{t("companies")}</Link>
+        <Link to="/">{t("companies")}</Link>
+        <Link to="/fuer-mitarbeitende">{t("employees")}</Link>
         <Link to="/datenschutz">{t("privacy")}</Link>
         <Link to="/impressum">{t("legalNotice")}</Link>
         <a href="mailto:joel@teamfokus.app">joel@teamfokus.app</a>
