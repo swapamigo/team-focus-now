@@ -4,6 +4,7 @@ import { BarChart3, Clock, Globe2, MousePointerClick, Monitor, Search } from "lu
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useT } from "@/i18n";
+import PosterStats from "./PosterStats";
 
 interface Ev {
   id: string;
@@ -156,6 +157,8 @@ export default function AdminAnalytics() {
           </Button>
         ))}
       </div>
+
+      <PosterStats hours={hours} />
 
       {error && <p className="text-sm text-destructive">{error}</p>}
       {loading && <p className="text-sm text-muted-foreground">{t("admin.analytics.loading")}</p>}
