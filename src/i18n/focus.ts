@@ -84,6 +84,7 @@ const copy = {
   verify: ["Beleg prüfen", "Check receipt", "Verificar justificante"],
   privacy: ["Datenschutz", "Privacy", "Privacidad"],
   companies: ["Für Unternehmen", "For companies", "Para empresas"],
+  employees: ["Für Mitarbeitende", "For employees", "Para empleados"],
   alias: ["Dein Pseudonym", "Your alias", "Tu seudónimo"],
   editAlias: ["Pseudonym ändern", "Edit alias", "Cambiar seudónimo"],
   greeting: ["Gut, dass du dabei bist, {alias}.", "Good to have you here, {alias}.", "Nos alegra verte, {alias}."],
