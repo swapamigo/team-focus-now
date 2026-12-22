@@ -1,0 +1,76 @@
+/* Landing page behind the poster QR codes. Phone first: almost every visit comes from a scan. */
+.poster-page { --mint: #8ff5c8; }
+.poster-page .home-wrap { width: min(1100px, 100% - 2.5rem); }
+.poster-top { display: flex; justify-content: space-between; align-items: center; padding: .7rem 1.25rem; background: #fff; }
+.poster-top a { text-decoration: none; }
+.poster-hero { background: var(--blue); padding-block: 2rem 2.75rem; }
+.poster-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.poster-hero h1 { color: #fff; font-size: clamp(2.2rem, 9.5vw, 4rem); line-height: 1.02; font-weight: 750; letter-spacing: -.03em; }
+.poster-hero-copy > p { color: #fff; font-size: 1.15rem; line-height: 1.5; margin-top: 1rem; }
+.poster-hero-copy > .poster-footnote { font-size: .85rem; margin-top: .75rem; color: #dcdaff; }
+
+.poster-form { background: #fff; border-radius: 22px; padding: 1.4rem 1.25rem; display: grid; gap: 1.35rem; scroll-margin-top: 1rem; align-content: start; }
+.poster-form .field label, .poster-form legend { display: block; font-weight: 650; line-height: 1.35; margin-bottom: .5rem; padding: 0; }
+.poster-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.poster-form .tag { display: inline-block; font-size: .8rem; font-weight: 500; color: var(--ink-soft); margin-left: .25rem; }
+.poster-form .tag-required { color: var(--blue); font-weight: 650; }
+.poster-form .field input { width: 100%; min-height: 3rem; padding: 0 .9rem; border: 1.5px solid #8b8aa5; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+.poster-form .field input::placeholder { color: #6d6c88; }
+.poster-form .field input.company { min-height: 3.6rem; font-size: 1.2rem; border: 2.5px solid var(--blue); }
+.poster-form input[aria-invalid="true"] { border-color: #b3261e !important; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+.chip span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1.5px solid #b9bcd0; border-radius: 999px; font-weight: 550; font-size: .98rem; }
+.chip input:checked + span { background: var(--blue); border-color: var(--blue); color: #fff; }
+.chip input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 3px; }
+.name-box { background: var(--sage-tint); border-radius: 16px; padding: 1.1rem; display: grid; gap: .75rem; }
+.name-box > p { line-height: 1.45; }
+.name-box-title { display: flex; align-items: center; gap: .55rem; font-weight: 750; font-size: 1.25rem; }
+.name-box-title svg { width: 1.5rem; height: 1.5rem; color: var(--sage); flex: none; }
+.poster-submit { width: 100%; min-height: 3.6rem; font-size: 1.12rem; }
+.poster-error { color: #b3261e; font-weight: 600; }
+.poster-small { font-size: .9rem; color: var(--ink-soft); line-height: 1.5; }
+.poster-sent { justify-items: start; }
+.poster-sent > svg { width: 2.75rem; height: 2.75rem; color: var(--sage); }
+.poster-sent h2 { font-size: 1.8rem; line-height: 1.12; font-weight: 700; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.poster-sent .home-button { gap: .6rem; }
+.poster-sent .home-button svg { width: 1.15rem; height: 1.15rem; }
+
+.poster-band { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.poster-how, .poster-gain, .poster-trust, .poster-boss-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.poster-steps { list-style: none; padding: 0; margin: 1.75rem 0 1rem; display: grid; gap: 1.4rem; }
+.poster-steps li { display: flex; gap: 1rem; }
+.poster-steps li > span { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--mint); display: grid; place-items: center; font-weight: 750; font-family: var(--display); font-size: 1.2rem; }
+.poster-steps h3, .poster-gain dt { font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+.poster-steps p, .poster-gain dd { color: var(--ink-soft); margin: .2rem 0 0; }
+.poster-gain img { width: 100%; height: auto; border-radius: 20px; }
+.poster-gain dl { margin: 1.5rem 0; display: grid; gap: 1.2rem; }
+.poster-trust ul, .poster-boss ul { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: .8rem; }
+.poster-trust li, .poster-boss li { display: flex; gap: .7rem; }
+.poster-trust li svg, .poster-boss li svg { flex: none; width: 1.3rem; height: 1.3rem; margin-top: .2rem; color: var(--sage); }
+.poster-trust .home-button { margin-top: 1.5rem; }
+.poster-boss { background: var(--ink); color: #fff; padding-block: 2.75rem; }
+.poster-boss h2 { color: #fff; font-size: 1.55rem; line-height: 1.15; font-weight: 650; }
+.poster-boss p { color: #cfcdea; margin-top: .8rem; }
+.poster-boss li svg { color: var(--mint); }
+.poster-footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.5rem; font-size: .92rem; }
+@media (min-width: 860px) {
+  .poster-hero { padding-block: 4rem; }
+  .poster-hero-grid { grid-template-columns: 1fr minmax(0, 30rem); gap: 4rem; align-items: start; }
+  .poster-form { padding: 1.9rem; }
+  .poster-how, .poster-gain, .poster-trust, .poster-boss-grid { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+}
+.poster-how > *, .poster-hero-grid > * { min-width: 0; }
+.poster-page { overflow-x: clip; }
+.poster-small a, .poster-trust p a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.poster-how .home-link-button { padding-inline: 0; }
+.poster-sent:focus { outline: none; }
+.poster-form .more { border: 1.5px solid var(--line); border-radius: 14px; }
+.poster-form .more summary { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .85rem 1rem; font-weight: 600; line-height: 1.35; cursor: pointer; list-style: none; }
+.poster-form .more summary::-webkit-details-marker { display: none; }
+.poster-form .more summary svg { flex: none; width: 1.25rem; height: 1.25rem; transition: transform .2s ease; }
+.poster-form .more[open] summary svg { transform: rotate(180deg); }
+.poster-form .more > div { display: grid; gap: 1.35rem; padding: .35rem 1rem 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .poster-form .more summary svg { transition: none; } }
+.poster-hero-copy > .poster-offer { color: var(--mint); font-family: var(--display); font-weight: 750; font-size: clamp(1.55rem, 6.4vw, 2.3rem); line-height: 1.12; letter-spacing: -.02em; }
