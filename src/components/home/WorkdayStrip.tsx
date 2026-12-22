@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useHomeText } from "@/i18n/home";
+import { useInView } from "@/components/home/useInView";
 
 const DAY = 480; // 9:00 to 17:00 in minutes
 
@@ -42,6 +43,15 @@ function longestGap(times: number[]) {
 export default function WorkdayStrip() {
   const { t } = useHomeText();
   const [calm, setCalm] = useState(false);
+  const [ref, seen] = useInView<HTMLDivElement>(0.6);
+  const touched = useRef(false);
+  const choose = (value: boolean) => { touched.current = true; setCalm(value); };
+  // Plays once by itself: the restless day settles into the calm one. Any click takes over.
+  useEffect(() => {
+    if (!seen) return;
+    const timer = window.setTimeout(() => { if (!touched.current) setCalm(true); }, 1800);
+    return () => window.clearTimeout(timer);
+  }, [seen]);
   const ticks = useMemo(buildDay, []);
   const visible = ticks.filter((tick) => !calm || tick.keep);
   const gap = longestGap(visible.map((tick) => tick.at));
@@ -49,10 +59,10 @@ export default function WorkdayStrip() {
   const hours = [9, 10, 11, 12, 13, 14, 15, 16, 17];
 
   return (
-    <div className="workday" data-calm={calm}>
+    <div ref={ref} className="workday" data-calm={calm}>
       <div className="workday-switch" role="radiogroup" aria-label={t("stripTitle")}>
-        <button type="button" role="radio" aria-checked={!calm} onClick={() => setCalm(false)}>{t("stripUsual")}</button>
-        <button type="button" role="radio" aria-checked={calm} onClick={() => setCalm(true)}>{t("stripFocus")}</button>
+        <button type="button" role="radio" aria-checked={!calm} onClick={() => choose(false)}>{t("stripUsual")}</button>
+        <button type="button" role="radio" aria-checked={calm} onClick={() => choose(true)}>{t("stripFocus")}</button>
       </div>
 
       <svg className="workday-chart" viewBox="0 -18 1000 136" preserveAspectRatio="none" role="img" aria-label={t("stripAria", { count: visible.length })}>
@@ -71,7 +81,6 @@ export default function WorkdayStrip() {
         <div><dt>{t("stripCount")}</dt><dd>{visible.length}</dd></div>
         <div><dt>{t("stripLongest")}</dt><dd>{Math.round(gap.to - gap.from)} <span>{t("stripMinutes")}</span></dd></div>
       </dl>
-      <p className="workday-note">{t("stripNote")}</p>
     </div>
   );
 }

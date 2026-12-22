@@ -1,21 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, ChevronDown, Menu, Minus, X } from "lucide-react";
+import { ChevronDown, Menu, Play, X } from "lucide-react";
 import "@/components/home/home.css";
 import Seo from "@/components/Seo";
 import Logo from "@/components/Logo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import WorkdayStrip from "@/components/home/WorkdayStrip";
 import PilotForm from "@/components/home/PilotForm";
+import EffectExplorer, { type Effect } from "@/components/home/EffectExplorer";
+import FilmPlayer from "@/components/home/FilmPlayer";
+import { DayGraphic, PrivacyGraphic, SickDaysChart } from "@/components/home/HomeGraphics";
 import EmployeeAppPreview from "@/components/landing/EmployeeAppPreview";
 import { useHomeText, type HomeKey } from "@/i18n/home";
 
-// Set to true once /images/home/team.jpg and /images/home/evening.jpg exist.
-const EXTRA_IMAGES = true;
-
 const sources = [
-  { label: "DAK-Gesundheit: Krankenstand im ersten Halbjahr 2026", href: "https://www.dak.de/presse/bundesthemen/gesundheitsreport" },
-  { label: "Gimpel, Lanzl, Manner-Romberg & Nüske (2018): Digitaler Stress in Deutschland. Hans-Böckler-Stiftung", href: "https://www.boeckler.de/fpdf/HBS-007024/p_fofoe_WP_101_2018.pdf" },
+  { label: "DAK-Gesundheit: Krankenstand im ersten Halbjahr 2026", href: "https://www.dak.de/presse/bundesthemen/gesundheitsreport/krankenstand-imersten-halbjahr-2026-leicht-gesunken_223354" },
   { label: "Kushlev & Dunn (2015): Checking email less frequently reduces stress. Computers in Human Behavior 43", href: "https://doi.org/10.1016/j.chb.2014.11.005" },
   { label: "Brailovskaia et al. (2024): Less smartphone and more physical activity for a better work satisfaction … Acta Psychologica 250", href: "https://doi.org/10.1016/j.actpsy.2024.104494" },
   { label: "Castelo et al. (2025): Blocking mobile internet on smartphones improves sustained attention, mental health, and subjective well-being. PNAS Nexus", href: "https://doi.org/10.1093/pnasnexus/pgaf017" },
@@ -26,12 +25,12 @@ const sources = [
   { label: "Dwyer, Kushlev & Dunn (2018): Smartphone use undermines enjoyment of face-to-face social interactions. Journal of Experimental Social Psychology 78", href: "https://doi.org/10.1016/j.jesp.2017.10.007" },
 ];
 
-const effects: { title: HomeKey; short: HomeKey; body: HomeKey; refs: number[] }[] = [
-  { title: "e1Title", short: "e1Short", body: "e1Body", refs: [2] },
-  { title: "e2Title", short: "e2Short", body: "e2Body", refs: [3] },
-  { title: "e3Title", short: "e3Short", body: "e3Body", refs: [4] },
-  { title: "e4Title", short: "e4Short", body: "e4Body", refs: [5, 6, 7] },
-  { title: "e5Title", short: "e5Short", body: "e5Body", refs: [8, 9] },
+const effects: Effect[] = [
+  { title: "e1Title", short: "e1Short", body: "e1Body", refs: [sources[1]] },
+  { title: "e2Title", short: "e2Short", body: "e2Body", refs: [sources[2]] },
+  { title: "e3Title", short: "e3Short", body: "e3Body", refs: [sources[3]] },
+  { title: "e4Title", short: "e4Short", body: "e4Body", refs: [sources[4], sources[5], sources[6]] },
+  { title: "e5Title", short: "e5Short", body: "e5Body", refs: [sources[7], sources[8]] },
 ];
 
 function HomeHeader() {
@@ -68,6 +67,12 @@ function HomeHeader() {
 
 export default function Home() {
   const { t } = useHomeText();
+  const film = useRef<HTMLVideoElement>(null);
+  const watchFilm = () => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    film.current?.scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+    film.current?.play().catch(() => undefined);
+  };
   const steps: [HomeKey, HomeKey][] = [["how1Title", "how1"], ["how2Title", "how2"], ["how3Title", "how3"], ["how4Title", "how4"]];
   const faq: [HomeKey, HomeKey][] = [["q1", "a1"], ["q2", "a2"], ["q3", "a3"], ["q4", "a4"], ["q5", "a5"], ["q6", "a6"]];
 
@@ -94,7 +99,7 @@ export default function Home() {
           <p>{t("heroBody")}</p>
           <div className="hero-actions">
             <a href="#pilot" className="home-button">{t("heroCta")}</a>
-            <Link to="/demo/manager" className="home-link-button">{t("heroDemo")}</Link>
+            <button type="button" className="home-watch" onClick={watchFilm}><Play aria-hidden="true" />{t("heroDemo")}</button>
           </div>
           <ul className="hero-facts">
             <li>{t("heroFact1")}</li>
@@ -114,33 +119,28 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="band band-film" aria-labelledby="film-title">
+        <div className="home-wrap">
+          <h2 id="film-title" className="display-m">{t("filmTitle")}</h2>
+          <FilmPlayer ref={film} />
+        </div>
+      </section>
+
       <section className="band" aria-labelledby="problem-title">
         <div className="home-wrap problem-grid">
           <div>
             <h2 id="problem-title" className="display-l">{t("problemTitle")}</h2>
             <p className="lead">{t("problemBody")}</p>
           </div>
-          <dl className="problem-stats">
-            <div><dt>{t("problemStat1Label")}</dt><dd>{t("problemStat1")}</dd></div>
-            <div><dt>{t("problemStat2Label")}</dt><dd>{t("problemStat2")}</dd></div>
-          </dl>
+          <SickDaysChart />
         </div>
       </section>
 
       <section id="wirkung" className="band band-fog" aria-labelledby="effect-title">
         <div className="home-wrap">
-          <div className="section-head">
-            <h2 id="effect-title" className="display-l">{t("effectTitle")}</h2>
-            <p className="lead">{t("effectIntro")}</p>
-          </div>
-          <div className="effects">
-            <figure className="effect-photo effect-photo-a">
-              <img src="/images/home/focus.jpg" alt={t("imgFocusAlt")} width={1122} height={1402} loading="lazy" />
-            </figure>
-            <ol className="effect-list">
-              {effects.map((effect) => <EffectItem key={effect.title} {...effect} />)}
-            </ol>
-          </div>
+          <h2 id="effect-title" className="display-l">{t("effectTitle")}</h2>
+          <EffectExplorer effects={effects} />
+          <p className="effect-note">{t("effectNote")}</p>
         </div>
       </section>
 
@@ -149,22 +149,13 @@ export default function Home() {
           <div>
             <h2 id="budget-title" className="display-l">{t("budgetTitle")}</h2>
             <p className="lead">{t("budgetBody")}</p>
-            <table className="compare">
-              <thead><tr><th scope="col"><span className="sr-only">{t("budgetRow1")}</span></th><th scope="col">{t("budgetColA")}</th><th scope="col">{t("budgetColB")}</th></tr></thead>
-              <tbody>
-                {([["budgetRow1", "budgetRow1A", "budgetRow1B"], ["budgetRow2", "budgetRow2A", "budgetRow2B"], ["budgetRow3", "budgetRow3A", "budgetRow3B"]] as const).map(([row, a, b]) =>
-                  <tr key={row}><th scope="row">{t(row)}</th><td>{t(a)}</td><td>{t(b)}</td></tr>)}
-              </tbody>
-            </table>
-            <p className="compare-note">{t("budgetNote")}</p>
           </div>
-          <div className="budget-side">
-            {EXTRA_IMAGES && <img src="/images/home/team.jpg" alt={t("imgTeamAlt")} width={1500} height={1000} loading="lazy" className="budget-photo" />}
-            <div className="accordion">
-              {([["budgetPoint1Title", "budgetPoint1"], ["budgetPoint2Title", "budgetPoint2"], ["budgetPoint3Title", "budgetPoint3"]] as const).map(([title, body]) =>
-                <details key={title}><summary><span className="accordion-title">{t(title)}</span><ChevronDown aria-hidden="true" /></summary><p>{t(body)}</p></details>)}
-            </div>
-          </div>
+          <img src="/images/home/focus.jpg" alt={t("imgFocusAlt")} width={1122} height={1402} loading="lazy" className="budget-photo" />
+        </div>
+        <div className="home-wrap"><DayGraphic /></div>
+        <div className="home-wrap accordion budget-points">
+          {([["budgetPoint1Title", "budgetPoint1"], ["budgetPoint2Title", "budgetPoint2"], ["budgetPoint3Title", "budgetPoint3"]] as const).map(([title, body]) =>
+            <details key={title}><summary><span className="accordion-title">{t(title)}</span><ChevronDown aria-hidden="true" /></summary><p>{t(body)}</p></details>)}
         </div>
       </section>
 
@@ -190,22 +181,10 @@ export default function Home() {
       </section>
 
       <section id="datenschutz" className="band" aria-labelledby="privacy-title">
-        <div className="home-wrap privacy-grid">
-          <div>
-            <h2 id="privacy-title" className="display-l">{t("privacyTitle")}</h2>
-            <p className="lead">{t("privacyBody")}</p>
-            <p className="privacy-links"><Link to="/fuer-betriebsrat">{t("privacyCouncil")}</Link><Link to="/datenschutz">{t("privacyMore")}</Link></p>
-          </div>
-          <div className="privacy-lists">
-            <div>
-              <h3>{t("privacyNever")}</h3>
-              <ul className="never">{(["never1", "never2", "never3", "never4"] as const).map((k) => <li key={k}><Minus aria-hidden="true" />{t(k)}</li>)}</ul>
-            </div>
-            <div>
-              <h3>{t("privacySee")}</h3>
-              <ul className="see">{(["see1", "see2", "see3"] as const).map((k) => <li key={k}><Check aria-hidden="true" />{t(k)}</li>)}</ul>
-            </div>
-          </div>
+        <div className="home-wrap">
+          <h2 id="privacy-title" className="display-l">{t("privacyTitle")}</h2>
+          <PrivacyGraphic />
+          <p className="privacy-links"><Link to="/datenschutz">{t("privacyMore")}</Link></p>
         </div>
       </section>
 
@@ -214,9 +193,10 @@ export default function Home() {
           <div>
             <h2 id="pilot-title" className="display-l">{t("pilotTitle")}</h2>
             <p className="lead">{t("pilotBody")}</p>
-            <ul className="pilot-points">
-              {(["pilotPoint1", "pilotPoint2", "pilotPoint3"] as const).map((k) => <li key={k}><Check aria-hidden="true" />{t(k)}</li>)}
-            </ul>
+            <ol className="pilot-path">
+              {([["pilotPoint1", "pilotText1"], ["pilotPoint2", "pilotText2"], ["pilotPoint3", "pilotText3"]] as const).map(([title, text]) =>
+                <li key={title}><b>{t(title)}</b><span>{t(text)}</span></li>)}
+            </ol>
             <p className="pilot-direct">{t("pilotDirect")} <a href="mailto:joel@teamfokus.app">joel@teamfokus.app</a></p>
           </div>
           <PilotForm />
@@ -234,7 +214,7 @@ export default function Home() {
 
       <section className="band band-fog" aria-labelledby="bridge-title">
         <div className="home-wrap bridge">
-          {EXTRA_IMAGES && <img src="/images/home/evening.jpg" alt={t("imgEveningAlt")} width={1500} height={1000} loading="lazy" />}
+          <img src="/images/home/evening.jpg" alt={t("imgEveningAlt")} width={1500} height={1000} loading="lazy" />
           <div>
             <h2 id="bridge-title" className="display-m">{t("employeeBridgeTitle")}</h2>
             <p className="lead">{t("employeeBridgeBody")}</p>
@@ -257,7 +237,6 @@ export default function Home() {
         <nav aria-label="Footer">
           <Link to="/fuer-mitarbeitende">{t("navEmployees")}</Link>
           <Link to="/fuer-arbeitgeber">{t("footerBusinessCase")}</Link>
-          <Link to="/fuer-betriebsrat">{t("privacyCouncil")}</Link>
           <Link to="/datenschutz">{t("navPrivacy")}</Link>
           <Link to="/impressum">Impressum</Link>
           <a href="mailto:joel@teamfokus.app">joel@teamfokus.app</a>
@@ -265,14 +244,4 @@ export default function Home() {
       </div>
     </footer>
   </div>;
-
-  function EffectItem({ title, short, body, refs }: { title: HomeKey; short: HomeKey; body: HomeKey; refs: number[] }) {
-    return <li className="effect">
-      <details>
-      <summary><span><span className="effect-title">{t(title)}</span><span className="effect-short">{t(short)}</span></span><ChevronDown aria-hidden="true" /></summary>
-      <p>{t(body)}</p>
-      <p className="effect-sources">{t("effectSource")}: {refs.map((r, i) => <span key={r}>{i > 0 && ", "}<a href={sources[r].href} target="_blank" rel="noopener noreferrer">{sources[r].label.split(":")[0]}</a></span>)}</p>
-      </details>
-    </li>;
-  }
 }
