@@ -8,6 +8,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Landing from "./pages/Landing";
 import Home from "./pages/Home";
 import FocusInfo from "./pages/FocusInfo";
+import PosterLanding from "./pages/PosterLanding";
 import CompanySuggestion from "./pages/CompanySuggestion";
 const FocusEmployee = lazy(() => import("./pages/employee/FocusEmployee"));
 const FocusManager = lazy(() => import("./pages/manager/FocusManager"));
@@ -50,6 +51,9 @@ const App = () => (
           <Route path="/fuer-mitarbeitende" element={<Landing />} />
           <Route path="/praemie" element={<Navigate to="/fuer-mitarbeitende" replace />} />
           <Route path="/mitarbeitende" element={<Navigate to="/fuer-mitarbeitende" replace />} />
+          {/* Ziel der Plakat-QR-Codes */}
+          <Route path="/p" element={<PosterLanding />} />
+          <Route path="/p/:code" element={<PosterLanding />} />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/register" element={<AuthPage mode="register" />} />
           <Route path="/join/:code" element={<JoinByCode />} />
