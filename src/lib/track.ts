@@ -1,7 +1,8 @@
 // Lightweight, DSGVO-freundliches Link-Tracking (keine Cookies, keine Namen, keine IP-Speicherung).
 import { supabase } from "@/integrations/supabase/client";
 
-const marketingPath = (path: string) => ["/", "/fuer-mitarbeitende", "/fuer-arbeitgeber", "/fuer-betriebsrat", "/einfuehrung"].includes(path);
+const posterPath = (path: string) => path === "/p" || path.startsWith("/p/");
+const marketingPath = (path: string) => posterPath(path) || ["/", "/fuer-mitarbeitende", "/fuer-arbeitgeber", "/fuer-betriebsrat", "/einfuehrung"].includes(path);
 const SESSION_KEY = "tf_track_session";
 
 export function getSessionId(): string {
@@ -39,8 +40,10 @@ export async function trackEvent(input: TrackInput): Promise<void> {
   const path = window.location.pathname;
   if (!marketingPath(path)) return;
   try {
-    const { getVisitorGeo } = await import("@/lib/geo");
-    const geo = await getVisitorGeo();
+    // Plakatbesuche ohne Standortabfrage: Mitarbeitende sollen anonym bleiben.
+    const geo = posterPath(path)
+      ? { country: null, country_code: null }
+      : await import("@/lib/geo").then((m) => m.getVisitorGeo());
     if (window.location.pathname !== path) return;
     await supabase.from("link_events").insert({
       event_type: input.event_type ?? "click",
