@@ -6,6 +6,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Landing from "./pages/Landing";
+import Home from "./pages/Home";
 import FocusInfo from "./pages/FocusInfo";
 import CompanySuggestion from "./pages/CompanySuggestion";
 const FocusEmployee = lazy(() => import("./pages/employee/FocusEmployee"));
@@ -45,7 +46,10 @@ const App = () => (
         <TrackingProvider />
         <Suspense fallback={<div className="min-h-screen grid place-items-center" role="status">TeamFokus …</div>}>
         <Routes>
-          <Route path="/" element={<Landing />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/fuer-mitarbeitende" element={<Landing />} />
+          <Route path="/praemie" element={<Navigate to="/fuer-mitarbeitende" replace />} />
+          <Route path="/mitarbeitende" element={<Navigate to="/fuer-mitarbeitende" replace />} />
           <Route path="/login" element={<AuthPage mode="login" />} />
           <Route path="/register" element={<AuthPage mode="register" />} />
           <Route path="/join/:code" element={<JoinByCode />} />
@@ -60,7 +64,6 @@ const App = () => (
           <Route path="/unternehmen-vorschlagen" element={<CompanySuggestion />} />
 
           {/* Öffentliche Informationsarchitektur (kanonische URLs) */}
-          <Route path="/fuer-mitarbeitende" element={<FocusInfo />} />
           <Route path="/fuer-arbeitgeber" element={<FocusInfo />} />
           <Route path="/fuer-betriebsrat" element={<FocusInfo />} />
           <Route path="/datenschutz" element={<FocusInfo />} />
